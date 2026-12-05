@@ -3,36 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Claude Code za telebane</title>
+<title>Claude za telebane</title>
+<meta name="description" content="Najpreprostejši vodnik za Claude v slovenščini – za začetnike, kar s telefona.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="stil.css">
 </head>
 <body>
-<nav class="menu" aria-label="Poglavja"><div class="in"><a href="index.html" aria-current="page">Claude Code</a><a href="povezave.html">Connectors</a><a href="vescine.html">Skills</a><a href="projekti.html">Projects</a><a href="spomin.html">Memory</a><a href="artefakti.html">Artifacts</a><a href="raziskava.html">Research</a><a href="opravila.html">Scheduled tasks</a><a href="stran.html">GitHub Pages</a></div></nav>
+<nav class="menu" aria-label="Poglavja"><div class="in"><a href="index.html" aria-current="page">Začetek</a><a href="projekti.html">Projects</a><a href="spomin.html">Memory</a><a href="raziskava.html">Research</a><a href="artefakti.html">Artifacts</a><a href="povezave.html">Connectors</a><a href="vescine.html">Skills</a><a href="opravila.html">Scheduled tasks</a><a href="koda.html">Claude Code</a><a href="stran.html">GitHub Pages</a></div></nav>
 
 <header class="band hero"><div class="wrap heroGrid">
   <div>
     <span class="tag">Navodilo za uporabo</span>
-    <h1>Claude Code za telebane</h1>
-    <p class="lead">Najpreprostejši vodnik za delo s Claude Code – v slovenščini in brez nepotrebne navlake.</p>
-    <p>Namesto da Claudu vsakič vse razlagaš od začetka, mu v projektu pustiš nekaj datotek z navodili. Tako dela bolje in hitreje.</p>
-    <div class="dose"><span>4 gradniki</span><span>10 nasvetov</span><span>3 koraki</span></div>
+    <h1>Claude za telebane</h1>
+    <p class="lead">Najpreprostejši vodnik za Claude – v slovenščini, brez žargona in kar s telefona.</p>
+    <p>Vsako poglavje ima isto obliko: kaj to je, kdaj to uporabiš, kako začneš in primere, ki jih samo kopiraš.</p>
+    <div class="dose"><span>9 poglavij</span><span>od lažjega k težjemu</span><span>brez računalnika</span></div>
   </div>
-  <svg class="box" viewBox="0 0 400 340" role="img" aria-label="Škatlica z napisom Claude Code za telebane in dve tableti">
+  <svg class="box" viewBox="0 0 400 340" role="img" aria-label="Škatlica z napisom Claude za telebane in dve tableti">
     <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#00a86b"/><stop offset="1" stop-color="#008a58"/></linearGradient></defs>
     <ellipse cx="190" cy="312" rx="160" ry="14" fill="#000" opacity=".12"/>
     <polygon points="60,90 290,90 340,60 110,60" fill="#ffd6e0" stroke="#0b0b0b" stroke-width="3"/>
     <polygon points="290,90 340,60 340,250 290,300" fill="#e9b8c5" stroke="#0b0b0b" stroke-width="3"/>
     <rect x="60" y="90" width="230" height="210" fill="#fff" stroke="#0b0b0b" stroke-width="3"/>
     <rect x="60" y="90" width="230" height="70" fill="url(#g)"/>
-    <text x="76" y="122" font-family="Schibsted Grotesk,sans-serif" font-weight="800" font-size="22" fill="#fff">Claude Code</text>
+    <text x="76" y="122" font-family="Schibsted Grotesk,sans-serif" font-weight="800" font-size="22" fill="#fff">Claude</text>
     <text x="76" y="146" font-family="Schibsted Grotesk,sans-serif" font-weight="600" font-size="15" fill="#fff">za telebane</text>
     <rect x="76" y="178" width="140" height="10" rx="5" fill="#0b0b0b"/>
     <rect x="76" y="198" width="190" height="8" rx="4" fill="#ccc"/>
     <rect x="76" y="214" width="170" height="8" rx="4" fill="#ccc"/>
     <rect x="76" y="230" width="120" height="8" rx="4" fill="#ccc"/>
-    <text x="76" y="282" font-family="Schibsted Grotesk,sans-serif" font-weight="800" font-size="14" fill="#0b0b0b">10 nasvetov · 1× na dan</text>
+    <text x="76" y="282" font-family="Schibsted Grotesk,sans-serif" font-weight="800" font-size="14" fill="#0b0b0b">9 poglavij · po potrebi</text>
     <g class="pill"><g transform="translate(330,170) rotate(-30)">
       <rect x="-40" y="-16" width="80" height="32" rx="16" fill="#fff" stroke="#0b0b0b" stroke-width="3"/>
       <path d="M0,-16 h24 a16,16 0 0 1 0,32 h-24z" fill="#00a86b" stroke="#0b0b0b" stroke-width="3"/>
@@ -44,130 +45,39 @@
 </div></header>
 
 <section class="band"><div class="wrap">
-  <h2>Sestavine: 4 osnovni gradniki</h2>
-  <div class="blocks">
-    <div class="blk"><div class="nr">1</div><h3>CLAUDE.md</h3><div class="where">V korenu projekta</div><p>Pravila, ki jih Claude prebere <b>vedno</b>. Kot listek na hladilniku.</p></div>
-    <div class="blk"><div class="nr">2</div><h3>Commands</h3><div class="where"><code>.claude/commands/</code></div><p>Bližnjice. Napišeš <code>/razlozi</code> namesto dolgega navodila.</p></div>
-    <div class="blk"><div class="nr">3</div><h3>Subagents</h3><div class="where"><code>.claude/agents/</code></div><p>Pomočniki z eno samo nalogo, npr. samo pregled kode.</p></div>
-    <div class="blk"><div class="nr">4</div><h3>Skills</h3><div class="where"><code>.claude/skills/ime/SKILL.md</code></div><p>Recepti, ki jih Claude uporabi sam, ko jih potrebuje.</p></div>
-  </div>
-</div></section>
-
-<section class="band green"><div class="wrap">
-  <h2>Odmerjanje: 10 nasvetov</h2>
-  <ol class="tips" id="tips"></ol>
-</div></section>
-
-<section class="band"><div class="wrap">
-  <h2>Kako začeti</h2>
-  <div class="steps">
-    <div class="step"><h3>Kopiraj</h3><p>Datoteko <code>CLAUDE.md</code> in mapo <code>.claude/</code> kopiraj v svoj projekt.</p></div>
-    <div class="step"><h3>Prilagodi</h3><p>V <code>CLAUDE.md</code> popravi opis projekta in vpiši svoja pravila.</p></div>
-    <div class="step"><h3>Preizkusi</h3><p>Odpri Claude Code v projektu in napiši na primer <code>/razlozi index.html</code>.</p></div>
+  <h2>1. del: Aplikacija Claude</h2>
+  <p>Za vsakogar. Začni na vrhu in pojdi po vrsti – ali skoči tja, kar te zanima.</p>
+  <div class="blocks" style="margin-top:18px">
+    <a class="blk card" href="projekti.html"><div class="nr">1</div><h3>Projects</h3><p>Mapa za eno temo: navodila in datoteke na enem mestu.</p></a>
+    <a class="blk card" href="spomin.html"><div class="nr">2</div><h3>Memory</h3><p>Claude si med pogovori zapomni bistvo o tebi.</p></a>
+    <a class="blk card" href="raziskava.html"><div class="nr">3</div><h3>Research</h3><p>Sveže informacije s spleta, z viri.</p></a>
+    <a class="blk card" href="artefakti.html"><div class="nr">4</div><h3>Artifacts</h3><p>Strani, dokumenti in tabele, ki ostanejo in jih lahko deliš.</p></a>
+    <a class="blk card" href="povezave.html"><div class="nr">5</div><h3>Connectors</h3><p>Claude v tvoji e-pošti, koledarju, dokumentih, GitHubu.</p></a>
+    <a class="blk card" href="vescine.html"><div class="nr">6</div><h3>Skills</h3><p>Zapisani recepti, da je delo vsakič narejeno enako.</p></a>
+    <a class="blk card" href="opravila.html"><div class="nr">7</div><h3>Scheduled tasks</h3><p>Claude dela ob določeni uri, tudi ko te ni.</p></a>
   </div>
 </div></section>
 
 <section class="band pink"><div class="wrap">
-  <h2>Primeri datotek za kopiranje</h2>
-  <div class="files" id="files"></div>
+  <h2>2. del: Claude Code</h2>
+  <p>Ko želiš, da Claude dela s kodo in datotekami v tvojem GitHub repozitoriju.</p>
+  <div class="blocks" style="margin-top:18px">
+    <a class="blk card" href="koda.html"><div class="nr">8</div><h3>Claude Code</h3><p>CLAUDE.md, commands, subagents in skills – datoteke za kopiranje.</p></a>
+    <a class="blk card" href="stran.html"><div class="nr">9</div><h3>GitHub Pages</h3><p>Lekcija: tvoja prva spletna stran, kar s telefona.</p></a>
+  </div>
 </div></section>
 
 <section class="band"><div class="wrap">
   <div class="warn"><div class="x">!</div><div>
-    <h3>Opozorilo</h3>
-    <p style="margin-top:8px">Claude se včasih zmoti. Vedno ga prosi, naj preizkusi, ali stvar dela, in spremembe redno shranjuj. Ko se pogovor preveč zaplete, začni nov pogovor.</p>
+    <h3>Pred uporabo preberi</h3>
+    <p style="margin-top:8px">Claude se včasih zmoti. Pri pomembnih stvareh preveri, kar ti pove. Imena funkcij (Skills, Memory …) so namenoma v angleščini, ker jih tako najdeš tudi v aplikaciji.</p>
   </div></div>
 </div></section>
 
 <footer class="band"><div class="wrap">
-  <p>Vse datoteke so v repozitoriju <a href="https://github.com/bostjankos36-ai/claude-za-telebane">github.com/bostjankos36-ai/claude-za-telebane</a>.</p>
-  <p>Po vzoru odprtokodnega vodnika <a href="https://github.com/shanraisshan/claude-code-best-practice">shanraisshan/claude-code-best-practice</a>, tukaj zelo poenostavljeno in v slovenščini.</p>
+  <div class="pn"><span></span><a href="projekti.html">Začni: Projects →</a></div>
+  <p style="margin-top:18px">Vse datoteke so v repozitoriju <a href="https://github.com/bostjankos36-ai/claude-za-telebane">github.com/bostjankos36-ai/claude-za-telebane</a>. Po vzoru vodnika <a href="https://github.com/shanraisshan/claude-code-best-practice">shanraisshan/claude-code-best-practice</a>.</p>
+  <p>Podrobnosti se lahko spreminjajo. Najnovejša navodila so na <a href="https://support.claude.com">support.claude.com</a>.</p>
 </div></footer>
-
-<script>
-{
-const tips=[
- ["Najprej načrt, potem koda.","Reci: »Najprej mi napiši načrt, ne spreminjaj še ničesar.«"],
- ["Ena naloga naenkrat.","Manjše prošnje pomenijo manj napak."],
- ["Bodi konkreten.","Ne »popravi stran«, ampak »gumb Shrani ne dela na telefonu«."],
- ["Pokaži primer.","Slika zaslona pove več kot dolg opis."],
- ["CLAUDE.md naj bo kratek.","Vanj sodijo samo pravila, ki res veljajo vedno."],
- ["Ko se ponavljaš, naredi ukaz.","Če isto prosiš trikrat, to sodi v .claude/commands/."],
- ["Preveri, ne zaupaj na slepo.","Reci: »Preizkusi, ali dela, in mi pokaži.«"],
- ["Shranjuj pogosto.","Tako se lahko vedno vrneš nazaj. Bližnjica: /shrani."],
- ["Ko se zaplete, začni nov pogovor.","Predolg pogovor zmede tudi Clauda."],
- ["Ne razumeš? Vprašaj.","Uporabi /razlozi. Neumnih vprašanj ni."]
-];
-document.getElementById('tips').innerHTML=tips.map((t,i)=>`<li><span class="n">${i+1}</span><div><b>${t[0]}</b>${t[1]}</div></li>`).join('');
-
-const files=[
- ["CLAUDE.md",`# Pravila za Clauda
-
-## O projektu
-Kratek opis: kaj projekt dela in za koga.
-
-## Kako govoriš z mano
-- Odgovarjaj v slovenščini.
-- Razlagaj preprosto, brez žargona.
-- Odgovori naj bodo kratki.
-
-## Kako delaš
-- Pred večjo spremembo najprej pokaži načrt.
-- Izberi najpreprostejšo rešitev, ki deluje.
-- Po spremembi preveri, ali stvar še dela.
-
-## Česa ne smeš
-- Ne briši datotek brez vprašanja.`],
- [".claude/commands/razlozi.md",`---
-description: Razloži datoteko ali kodo kot za telebane
----
-
-Razloži mi $ARGUMENTS, kot da nisem programerka.
-
-- Najprej v enem stavku: kaj to dela.
-- Potem največ 5 alinej: glavni deli.
-- Brez žargona.
-- Na koncu: ena stvar za izboljšavo.`],
- [".claude/commands/shrani.md",`---
-description: Shrani spremembe na GitHub
----
-
-1. Pokaži, katere datoteke so se spremenile.
-2. Napiši kratek opis spremembe (en stavek).
-3. Naredi commit in push na GitHub.
-4. Sporoči: "Shranjeno ✅".`],
- [".claude/agents/pregledovalec.md",`---
-name: pregledovalec
-description: Pregleda spremembe v kodi in poišče napake.
-tools: Read, Grep, Glob
----
-
-Si pregledovalec kode. Ničesar ne spreminjaš.
-
-Preveri:
-1. Ali kaj očitno ne bo delovalo?
-2. Ali je kaj po nepotrebnem zapleteno?
-3. Ali bo delovalo tudi na telefonu?`],
- [".claude/skills/preveri-kodo/SKILL.md",`---
-name: preveri-kodo
-description: Uporabi, ko je treba preveriti, ali koda deluje.
----
-
-1. Preberi datoteko, ki se je spremenila.
-2. Zaženi jo, če se da.
-3. Preizkusi glavno funkcijo.
-4. Poročaj: kaj si preizkusil, ali dela, kaj popraviti.`]
-];
-const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const box=document.getElementById('files');
-box.innerHTML=files.map((f,i)=>`<div class="file"><div class="fh"><strong>${f[0]}</strong><button type="button" data-i="${i}">Kopiraj</button></div><pre><code>${esc(f[1])}</code></pre></div>`).join('');
-box.addEventListener('click',async e=>{
-  const b=e.target.closest('button');if(!b)return;
-  try{await navigator.clipboard.writeText(files[b.dataset.i][1]);b.textContent='Kopirano ✓'}
-  catch(err){b.textContent='Označi in kopiraj ročno'}
-  setTimeout(()=>b.textContent='Kopiraj',1800);
-});
-}
-</script>
 </body>
 </html>

@@ -1,6 +1,29 @@
-# 🤖 Claude Code za telebane
+# 🤖 Claude za telebane
 
-Najpreprostejši vodnik za delo s **Claude Code** — v slovenščini, brez nepotrebne navlake.
+Najpreprostejši vodnik za **Claude** in **Claude Code** — v slovenščini, brez nepotrebne navlake, kar s telefona.
+
+👉 **Preberi ga kot spletno stran:** https://bostjankos36-ai.github.io/claude-za-telebane/
+
+## 📖 Poglavja
+
+**1. del: Aplikacija Claude** — za vsakogar
+
+1. [Projects](https://bostjankos36-ai.github.io/claude-za-telebane/projekti.html) — mapa za eno temo
+2. [Memory](https://bostjankos36-ai.github.io/claude-za-telebane/spomin.html) — Claude si zapomni bistvo
+3. [Research](https://bostjankos36-ai.github.io/claude-za-telebane/raziskava.html) — sveže informacije s spleta
+4. [Artifacts](https://bostjankos36-ai.github.io/claude-za-telebane/artefakti.html) — strani, dokumenti in tabele, ki ostanejo
+5. [Connectors](https://bostjankos36-ai.github.io/claude-za-telebane/povezave.html) — Claude v tvojih aplikacijah
+6. [Skills](https://bostjankos36-ai.github.io/claude-za-telebane/vescine.html) — recepti za Clauda
+7. [Scheduled tasks](https://bostjankos36-ai.github.io/claude-za-telebane/opravila.html) — Claude dela, ko te ni
+
+**2. del: Claude Code** — za delo z GitHub repozitorijem
+
+8. [Claude Code](https://bostjankos36-ai.github.io/claude-za-telebane/koda.html) — CLAUDE.md, commands, subagents, skills (spodaj)
+9. [GitHub Pages](https://bostjankos36-ai.github.io/claude-za-telebane/stran.html) — tvoja prva spletna stran s telefona
+
+---
+
+## Claude Code na kratko
 
 > Ideja: namesto da Claudu vsakič vse razlagaš od začetka, mu pustiš v projektu nekaj datotek z navodili. Potem dela bolje in hitreje.
 
@@ -12,6 +35,8 @@ Najpreprostejši vodnik za delo s **Claude Code** — v slovenščini, brez nepo
 claude-za-telebane/
 ├── README.md                  ← ta vodnik
 ├── CLAUDE.md                  ← "pravila hiše" za Clauda
+├── index.html                 ← začetna stran s kazalom
+├── *.html, stil.css           ← poglavja spletne strani
 └── .claude/
     ├── commands/
     │   ├── razlozi.md         ← command /razlozi
@@ -23,7 +48,7 @@ claude-za-telebane/
             └── SKILL.md       ← skill za preverjanje
 ```
 
-Vse datoteke so navadno besedilo (Markdown). Lahko jih kopiraš v svoj projekt in prilagodiš.
+Datoteke v `CLAUDE.md` in `.claude/` so navadno besedilo (Markdown). Lahko jih kopiraš v svoj projekt in prilagodiš.
 
 ---
 

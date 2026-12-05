@@ -87,3 +87,8 @@ html{scroll-padding-top:72px}
 .shot figcaption{font-size:15px;margin-top:8px}
 .shot figcaption span{display:block;opacity:.7;font-size:14px}
 .shot img{display:block;width:100%;max-width:320px;height:auto;border-radius:14px;border:3px solid var(--line)}
+/* Kazalo na začetni strani */
+a.card{display:block;text-decoration:none;color:inherit}
+a.card:hover{background:var(--soft)}
+.pink a.card:hover{background:rgba(255,255,255,.35)}
+a.card p{margin:6px 0 0}

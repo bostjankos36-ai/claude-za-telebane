@@ -1,15 +1,24 @@
 # Pravila za Clauda
 
 ## O projektu
-Preprost vodnik v slovenščini za delo s Claude Code — za začetnike brez
-programerskega znanja. Vsebuje primere datotek (CLAUDE.md, commands, subagent,
-skill), ki jih lahko kdorkoli kopira v svoj projekt.
+Preprost vodnik v slovenščini za aplikacijo Claude in Claude Code — za začetnike
+brez programerskega znanja. Je spletna stran (GitHub Pages) z 9 poglavji in hkrati
+vsebuje primere datotek (CLAUDE.md, commands, subagent, skill) za kopiranje.
 
 ## Pomembne datoteke
 - `README.md` — glavni vodnik, prva stran na GitHubu
+- `index.html` — začetna stran s kazalom vseh poglavij
+- `projekti, spomin, raziskava, artefakti, povezave, vescine, opravila, koda, stran .html`
+  — poglavja v tem vrstnem redu (meni in gumbi Nazaj/Naprej morajo slediti temu)
+- `stil.css` — skupni videz vseh strani
 - `.claude/commands/` — commands `/razlozi` in `/shrani`
 - `.claude/agents/pregledovalec.md` — pregled kode
 - `.claude/skills/preveri-kodo/` — preverjanje, ali koda dela
+
+## Pravila za vsebino
+- Imena funkcij ostanejo v angleščini (Skills, Memory, Projects …).
+- Skice so risane v slogu aplikacije Claude, ne pravi posnetki zaslona.
+- Novo poglavje: dodaj ga v meni na VSEH straneh, v kazalo v `index.html` in v README.
 
 ## Kako govoriš z mano
 - Odgovarjaj v slovenščini.
