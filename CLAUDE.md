@@ -10,6 +10,7 @@ vsebuje primere datotek (CLAUDE.md, commands, subagent, skill) za kopiranje.
 - `index.html` — začetna stran s kazalom vseh poglavij
 - `projekti, spomin, raziskava, artefakti, povezave, vescine, opravila, koda, stran .html`
   — poglavja v tem vrstnem redu (meni in gumbi Nazaj/Naprej morajo slediti temu)
+- `novosti.html` — mesečne novosti o Claudu (v meniju takoj za Začetek, ni poglavje)
 - `stil.css` — skupni videz vseh strani
 - `.claude/commands/` — commands `/razlozi` in `/shrani`
 - `.claude/agents/pregledovalec.md` — pregled kode
@@ -19,6 +20,9 @@ vsebuje primere datotek (CLAUDE.md, commands, subagent, skill) za kopiranje.
 - Imena funkcij ostanejo v angleščini (Skills, Memory, Projects …).
 - Skice so risane v slogu aplikacije Claude, ne pravi posnetki zaslona.
 - Novo poglavje: dodaj ga v meni na VSEH straneh, v kazalo v `index.html` in v README.
+- Novosti: nov mesec dodaj na vrh pod oznako `NOV MESEC SEM`, največ 6 novosti,
+  samo za navadne uporabnike, vsaka z datumom in paketi. Vir: claude.com/changelog.
+  Če novost spremeni navodilo v poglavju, popravi tudi poglavje.
 
 ## Kako govoriš z mano
 - Odgovarjaj v slovenščini.
