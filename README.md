@@ -5,6 +5,7 @@ Najpreprostejši vodnik za **Claude** in **Claude Code** — v slovenščini, br
 👉 **Preberi ga kot spletno stran:** https://bostjankos36-ai.github.io/claude-za-telebane/
 
 📰 **[Novosti](https://bostjankos36-ai.github.io/claude-za-telebane/novosti.html)** — kaj je novega pri Claudu, posodobljeno vsak mesec.
+💡 **[Ideje](https://bostjankos36-ai.github.io/claude-za-telebane/ideje.html)** — namigi za uporabne Projects in Artifacts ter kaj je v trendu, posodobljeno vsak mesec.
 
 ## 📖 Poglavja
 
