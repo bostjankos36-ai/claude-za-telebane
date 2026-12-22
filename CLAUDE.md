@@ -1,31 +1,28 @@
 # Pravila za Clauda
 
 ## O projektu
-Preprost vodnik v slovenščini za aplikacijo Claude in Claude Code — za začetnike
-brez programerskega znanja. Je spletna stran (GitHub Pages) z 9 poglavji in hkrati
-vsebuje primere datotek (CLAUDE.md, commands, subagent, skill) za kopiranje.
+Preprost vodnik v slovenščini za Claude, za začetnike brez programerskega znanja.
+Objavljen je na GitHub Pages z veje `main`.
 
 ## Pomembne datoteke
-- `README.md` — glavni vodnik, prva stran na GitHubu
-- `index.html` — začetna stran s kazalom vseh poglavij
-- `projekti, spomin, raziskava, artefakti, povezave, vescine, opravila, koda, stran .html`
-  — poglavja v tem vrstnem redu (meni in gumbi Nazaj/Naprej morajo slediti temu)
-- `novosti.html` — mesečne novosti o Claudu (v meniju takoj za Začetek, ni poglavje)
-- `ideje.html` — ideje za Projects in Artifacts ter mesečni trendi (v meniju za Novosti, ni poglavje)
-- `stil.css` — skupni videz vseh strani
-- `.claude/commands/` — commands `/razlozi` in `/shrani`
-- `.claude/agents/pregledovalec.md` — pregled kode
-- `.claude/skills/preveri-kodo/` — preverjanje, ali koda dela
+- `index.html` — celoten vodnik v eni datoteki (vsebina, CSS in skripta)
+- `projekti, spomin, raziskava, artefakti, povezave, vescine, opravila, koda, stran,
+  novosti, ideje .html` — samo preusmeritve na poglavja v `index.html`; vsebine ne dodajaj sem
+- `README.md` — kratek opis za GitHub
+- `.claude/` — primeri: commands, agent in skill
 
 ## Pravila za vsebino
 - Imena funkcij ostanejo v angleščini (Skills, Memory, Projects …).
-- Skice so risane v slogu aplikacije Claude, ne pravi posnetki zaslona.
-- Novo poglavje: dodaj ga v meni na VSEH straneh, v kazalo v `index.html` in v README.
-- Novosti: nov mesec dodaj na vrh pod oznako `NOV MESEC SEM`, največ 6 novosti,
-  samo za navadne uporabnike, vsaka z datumom in paketi. Vir: claude.com/changelog.
-  Če novost spremeni navodilo v poglavju, popravi tudi poglavje.
-- Ideje: vsak mesec zamenjaj razdelek pod oznako `V TRENDU SEM` (največ 4 ideje, samo
-  preverjeni viri, z datumom in paketi); stalne ideje posodobi, če kaj ne drži več.
+- Piši tako, da velja za vse bralce: brez oblik »si naredila« ali »si naredil«.
+- Trditve o Claudu (paketi, cene, gumbi, modeli) preveri v uradnih virih in popravi
+  datum preverjanja na vrhu strani, v razdelku Novosti in v Virih.
+- Novo poglavje dodaj v `index.html` in v kazalo (`<nav id="kazalo">`).
+- Primer za kopiranje je `<div class="say"><p>…</p></div>`; gumb doda skripta.
+- Novosti: nov mesec dodaj pod oznako `NOV MESEC SEM`, največ 6 novosti, samo za navadne
+  uporabnike, vsaka z datumom in paketi. Vir: claude.com/changelog. Starejša meseca kot
+  prejšnji odstrani. Če novost spremeni navodilo v poglavju, popravi tudi poglavje.
+- Ideje: vsak mesec zamenjaj ideje pod oznako `V TRENDU SEM` (največ 4). Preveri, ali so
+  na voljo v EU.
 
 ## Kako govoriš z mano
 - Odgovarjaj v slovenščini.

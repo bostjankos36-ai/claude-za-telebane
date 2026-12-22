@@ -4,147 +4,567 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Claude za telebane</title>
-<meta name="description" content="Najpreprostejši vodnik za Claude v slovenščini – za začetnike, kar s telefona.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="stil.css">
+<meta name="description" content="Vodnik za Claude v preprosti slovenščini: od prvega pogovora do prve spletne strani, kar s telefona.">
+<meta name="color-scheme" content="light dark">
+<style>
+:root{
+  --bg:#f1f6f3;--paper:#fff;--ink:#10231b;--muted:#486056;--line:#c5d6cc;
+  --green:#00694a;--on-green:#fff;--soft:#d8eee3;--pink:#ffdbe5;--pink-ink:#6d1232;
+  --hero:#00543b;--hero-ink:#fff;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0e1814;--paper:#17241e;--ink:#e7f1eb;--muted:#a9beb3;--line:#33483d;
+  --green:#74dcae;--on-green:#08231a;--soft:#1c3a2d;--pink:#43202e;--pink-ink:#ffcbd9;
+  --hero:#0b3528;--hero-ink:#f0faf5;
+}}
+*{box-sizing:border-box}
+html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:break-word}
+h1,h2,h3,h4{line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.7rem,12vw,5rem);font-weight:850;letter-spacing:-.035em;line-height:.98}
+h2{font-size:clamp(1.7rem,6vw,2.3rem);font-weight:800;letter-spacing:-.02em}
+h3{font-size:1.22rem;font-weight:750}
+h4{font-size:1rem;font-weight:750;margin-top:22px}
+p,ul,ol,dl{margin:12px 0 0}
+ul,ol{padding-left:1.3em}
+li+li{margin-top:7px}
+a{color:var(--green);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:4px}
+code{font:.88em ui-monospace,Consolas,monospace;background:var(--soft);padding:2px 6px;border-radius:5px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.skip{position:absolute;left:-999px;top:0;background:var(--paper);padding:12px 18px;z-index:20}
+.skip:focus{left:0}
+
+.bar{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 18px;min-height:60px}
+.bar>a{color:inherit;text-decoration:none;font-weight:800}
+.btn{display:inline-block;min-height:44px;padding:9px 18px;border:0;border-radius:99px;background:var(--green);color:var(--on-green);font-weight:700;text-decoration:none}
+
+.hero{background:var(--hero);color:var(--hero-ink);overflow:hidden}
+.hero .in{max-width:1080px;margin:auto;padding:44px 20px 0;display:grid;gap:24px}
+.hero p{font-size:1.18rem;max-width:32em;margin-top:18px}
+.hero .btn{background:#ffdbe5;color:#4c0b22;margin-top:24px;padding:12px 24px}
+.hero small{display:block;margin-top:16px;font-size:.92rem;opacity:.9}
+.hero :focus-visible{outline-color:#ffdbe5}
+.hero svg{width:min(100%,370px);display:block;margin:0 auto -22px}
+
+.layout{max-width:1080px;margin:auto;padding:0 20px 60px}
+main{min-width:0}
+#kazalo{border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);padding:18px 20px;margin:68px 12px auto auto;width:min(330px,calc(100vw - 24px));max-height:calc(100dvh - 84px);overflow:auto;box-shadow:0 14px 40px rgb(0 0 0/.28)}
+#kazalo b{display:block;margin:16px 0 4px;font-size:.9rem;color:var(--muted)}
+#kazalo b:first-child{margin-top:0}
+#kazalo ul{list-style:none;margin:0;padding:0}
+#kazalo li{margin:0}
+#kazalo a{display:block;padding:9px 0;color:inherit;text-decoration:none;line-height:1.35}
+#kazalo a:hover{color:var(--green);text-decoration:underline}
+
+section{padding:52px 0 0}
+section>p,section>ul,section>ol{max-width:40em}
+.part{margin-top:64px;padding:22px;border-radius:14px;background:var(--soft)}
+.part p{margin-top:8px}
+.part+section{padding-top:40px}
+.muted{color:var(--muted);font-size:.94rem}
+
+.steps{list-style:none;padding:0;margin-top:22px;counter-reset:s}
+.steps>li{counter-increment:s;position:relative;padding:0 0 24px 56px;margin:0}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:var(--on-green);font-weight:800;z-index:1}
+.steps>li:not(:last-child)::after{content:"";position:absolute;left:18px;top:38px;bottom:0;width:2px;background:var(--line)}
+.steps h3{padding-top:6px}
+.steps p{margin-top:6px}
+.done{display:inline-flex;align-items:center;gap:10px;margin-top:6px;min-height:44px;cursor:pointer;color:var(--muted)}
+.done input{width:24px;height:24px;accent-color:var(--green);margin:0}
+
+.say{background:var(--pink);color:var(--pink-ink);border-radius:18px 18px 18px 4px;padding:14px 16px;margin-top:14px;max-width:40em}
+.say p{margin:0;white-space:pre-line}
+.copy{margin-top:8px;min-height:44px;padding:6px 16px;border:1.5px solid currentColor;border-radius:99px;background:none;font-size:.92rem;font-weight:700}
+.copy:disabled{opacity:.55;cursor:not-allowed}
+
+.pair,.cards{display:grid;gap:14px;margin-top:20px}
+.pair>div,.cards>div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px}
+.pair h3,.cards h3{margin-bottom:4px}
+.pair p,.cards p{margin-top:6px}
+.price{font-weight:750;color:var(--green)}
+.date{color:var(--muted);font-size:.92rem;margin:0 0 6px!important}
+
+.note{border-left:6px solid var(--green);background:var(--paper);padding:14px 18px;margin-top:22px;max-width:40em;border-radius:0 12px 12px 0}
+.note p:first-child{margin-top:0}
+
+form{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:16px}
+form label{display:block;font-weight:700;margin-top:16px}
+form label:first-of-type{margin-top:0}
+form input,form select{display:block;width:100%;min-height:48px;margin-top:6px;padding:10px 12px;font-weight:400;background:var(--bg);border:1px solid var(--muted);border-radius:10px}
+
+details{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin-top:12px}
+summary{cursor:pointer;padding:16px 50px 16px 18px;position:relative;list-style:none;border-radius:14px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:18px;top:10px;font-size:1.7rem;line-height:1.2;color:var(--green);font-weight:600}
+details[open]>summary::after{content:"–"}
+summary h3{display:inline}
+summary>span{display:block;color:var(--muted);line-height:1.45;margin-top:3px}
+.plan{font-weight:700;color:var(--green)}
+.body{padding:0 18px 22px}
+.body>:first-child{margin-top:0}
+.body details{background:var(--bg)}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:14px/1.55 ui-monospace,Consolas,monospace;margin:12px 0 0}
+
+dl.words{display:grid;gap:12px;margin-top:20px}
+dl.words dt{font-weight:750}
+dl.words dd{margin:0;color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:60px;padding-top:22px;font-size:.94rem;color:var(--muted)}
+
+@media (min-width:700px){.pair,.cards{grid-template-columns:1fr 1fr}dl.words>div{display:grid;grid-template-columns:150px 1fr;gap:16px}}
+@media (min-width:940px){
+  .hero .in{grid-template-columns:1.25fr 1fr;align-items:end;padding-top:60px}
+  .hero .in>div{padding-bottom:60px}
+  .layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:64px}
+  .bar button{display:none}
+  #kazalo{display:block;position:sticky;top:76px;align-self:start;width:auto;margin:44px 0 0;padding:0 4px 20px;border:0;background:none;box-shadow:none;font-size:.95rem;max-height:calc(100dvh - 90px);scrollbar-width:thin}
+  #kazalo a{padding:5px 0}
+}
+@media print{.bar,#kazalo,.copy,.hero svg{display:none}}
+</style>
 </head>
 <body>
-<nav class="menu" aria-label="Poglavja"><div class="in"><a href="index.html" aria-current="page">Začetek</a><a href="novosti.html">Novosti</a><a href="ideje.html">Ideje</a><a href="projekti.html">Projects</a><a href="spomin.html">Memory</a><a href="raziskava.html">Research</a><a href="artefakti.html">Artifacts</a><a href="povezave.html">Connectors</a><a href="vescine.html">Skills</a><a href="opravila.html">Scheduled tasks</a><a href="koda.html">Claude Code</a><a href="stran.html">GitHub Pages</a></div></nav>
+<a class="skip" href="#vsebina">Na vsebino</a>
+<header class="bar">
+  <a href="#vrh">Claude za telebane</a>
+  <button class="btn" type="button" popovertarget="kazalo">Kazalo</button>
+</header>
 
-<header class="band hero"><div class="wrap heroGrid">
+<div class="hero" id="vrh"><div class="in">
   <div>
-    <span class="tag">Navodilo za uporabo</span>
     <h1>Claude za telebane</h1>
-    <p class="lead">Najpreprostejši vodnik za Claude – v slovenščini, brez žargona in kar s telefona.</p>
-    <p>Vsako poglavje ima isto obliko: kaj to je, kdaj to uporabiš, kako začneš in primere, ki jih samo kopiraš.</p>
-    <div class="dose"><span>9 poglavij</span><span>od lažjega k težjemu</span><span>brez računalnika</span></div>
+    <p>Navodilo za uporabo v preprosti slovenščini. Prvi pogovor opraviš v nekaj minutah, brez predznanja in kar s telefonom.</p>
+    <a class="btn" href="#prvi">Začni prvi pogovor</a>
+    <small>Podatki preverjeni v uradnih virih 22. 12. 2026.</small>
   </div>
-  <svg class="box" viewBox="0 0 400 340" role="img" aria-label="Škatlica z napisom Claude za telebane in dve tableti">
-    <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#00a86b"/><stop offset="1" stop-color="#008a58"/></linearGradient></defs>
-    <ellipse cx="190" cy="312" rx="160" ry="14" fill="#000" opacity=".12"/>
-    <polygon points="60,90 290,90 340,60 110,60" fill="#ffd6e0" stroke="#0b0b0b" stroke-width="3"/>
-    <polygon points="290,90 340,60 340,250 290,300" fill="#e9b8c5" stroke="#0b0b0b" stroke-width="3"/>
-    <rect x="60" y="90" width="230" height="210" fill="#fff" stroke="#0b0b0b" stroke-width="3"/>
-    <rect x="60" y="90" width="230" height="70" fill="url(#g)"/>
-    <text x="76" y="122" font-family="Schibsted Grotesk,sans-serif" font-weight="800" font-size="22" fill="#fff">Claude</text>
-    <text x="76" y="146" font-family="Schibsted Grotesk,sans-serif" font-weight="600" font-size="15" fill="#fff">za telebane</text>
-    <rect x="76" y="178" width="140" height="10" rx="5" fill="#0b0b0b"/>
-    <rect x="76" y="198" width="190" height="8" rx="4" fill="#ccc"/>
-    <rect x="76" y="214" width="170" height="8" rx="4" fill="#ccc"/>
-    <rect x="76" y="230" width="120" height="8" rx="4" fill="#ccc"/>
-    <text x="76" y="282" font-family="Schibsted Grotesk,sans-serif" font-weight="800" font-size="14" fill="#0b0b0b">9 poglavij · po potrebi</text>
-    <g class="pill"><g transform="translate(330,170) rotate(-30)">
-      <rect x="-40" y="-16" width="80" height="32" rx="16" fill="#fff" stroke="#0b0b0b" stroke-width="3"/>
-      <path d="M0,-16 h24 a16,16 0 0 1 0,32 h-24z" fill="#00a86b" stroke="#0b0b0b" stroke-width="3"/>
-      <rect x="-30" y="-10" width="22" height="5" rx="2.5" fill="#fff" opacity=".9"/></g></g>
-    <g class="pill b"><g transform="translate(40,250) rotate(20)">
-      <rect x="-34" y="-14" width="68" height="28" rx="14" fill="#ffd6e0" stroke="#0b0b0b" stroke-width="3"/>
-      <path d="M0,-14 h20 a14,14 0 0 1 0,28 h-20z" fill="#0b0b0b"/></g></g>
+  <svg viewBox="0 0 370 270" aria-hidden="true">
+    <g transform="rotate(9 270 150)">
+      <rect x="196" y="34" width="150" height="240" rx="12" fill="#bfe3d2"/>
+      <g fill="#ffdbe5"><rect x="214" y="54" width="52" height="24" rx="12"/><rect x="278" y="54" width="52" height="24" rx="12"/><rect x="278" y="92" width="52" height="24" rx="12"/><rect x="278" y="130" width="52" height="24" rx="12"/><rect x="278" y="168" width="52" height="24" rx="12"/><rect x="278" y="206" width="52" height="24" rx="12"/></g>
+      <g fill="#e2577f"><path d="M240 54h14a12 12 0 0 1 0 24h-14zM304 54h14a12 12 0 0 1 0 24h-14zM304 92h14a12 12 0 0 1 0 24h-14zM304 130h14a12 12 0 0 1 0 24h-14zM304 168h14a12 12 0 0 1 0 24h-14zM304 206h14a12 12 0 0 1 0 24h-14z"/></g>
+    </g>
+    <path d="M22 74 48 52h226l-24 22z" fill="#dfeee6"/><path d="M250 74 274 52v230h-24z" fill="#a9c9b9"/>
+    <rect x="22" y="74" width="228" height="206" fill="#fff"/>
+    <rect x="22" y="74" width="228" height="82" fill="#e2577f"/>
+    <text x="40" y="116" font-family="system-ui,sans-serif" font-weight="850" font-size="33" fill="#fff">Claude</text>
+    <text x="40" y="141" font-family="system-ui,sans-serif" font-weight="600" font-size="18" fill="#fff">za telebane</text>
+    <text x="40" y="190" font-family="system-ui,sans-serif" font-weight="650" font-size="15" fill="#10231b">Vsebina: slovenščina,</text>
+    <text x="40" y="211" font-family="system-ui,sans-serif" font-weight="650" font-size="15" fill="#10231b">primeri, nič žargona</text>
   </svg>
-</div></header>
+</div></div>
 
-<section class="band green"><div class="wrap">
-  <h2>Začni tukaj</h2>
-  <p>Prvič uporabljaš Claude? Ne beri vsega. Za začetek zadoščajo tri poglavja:</p>
-  <ol class="tips">
-    <li><span class="n">1</span><div><b><a href="projekti.html">Projects</a></b>Za vsako temo svoja mapa.</div></li>
-    <li><span class="n">2</span><div><b><a href="spomin.html">Memory</a></b>Claude si zapomni, kdo si.</div></li>
-    <li><span class="n">3</span><div><b><a href="artefakti.html">Artifacts</a></b>Strani in tabele, ki ostanejo.</div></li>
+<div class="layout">
+<nav id="kazalo" popover aria-label="Kazalo">
+  <b>Prvi koraki</b>
+  <ul>
+    <li><a href="#kaj">1. Kaj je Claude</a></li>
+    <li><a href="#pred">2. Preden začneš</a></li>
+    <li><a href="#prvi">3. Prvi pogovor</a></li>
+    <li><a href="#vprasanja">4. Kako dobro vprašaš</a></li>
+    <li><a href="#primeri">5. Primeri za vsak dan</a></li>
+    <li><a href="#varnost">6. Napake in zasebnost</a></li>
+    <li><a href="#paketi">7. Paketi in modeli</a></li>
+  </ul>
+  <b>Ko osvojiš osnove</b>
+  <ul>
+    <li><a href="#datoteke">Slike, datoteke in glas</a></li>
+    <li><a href="#projekti">Projects</a></li>
+    <li><a href="#spomin">Memory</a></li>
+    <li><a href="#raziskava">Splet in Research</a></li>
+    <li><a href="#artefakti">Artifacts</a></li>
+    <li><a href="#povezave">Connectors</a></li>
+    <li><a href="#vescine">Skills</a></li>
+    <li><a href="#opravila">Scheduled tasks</a></li>
+  </ul>
+  <b>Za pogumne</b>
+  <ul>
+    <li><a href="#stran">Tvoja spletna stran</a></li>
+    <li><a href="#koda">Claude Code</a></li>
+  </ul>
+  <b>Pri roki</b>
+  <ul>
+    <li><a href="#tezave">Ko se zatakne</a></li>
+    <li><a href="#novosti">Novosti</a></li>
+    <li><a href="#ideje">Ideje meseca</a></li>
+    <li><a href="#slovarcek">Slovarček</a></li>
+    <li><a href="#viri">Viri</a></li>
+  </ul>
+</nav>
+
+<main id="vsebina">
+
+<section id="kaj">
+  <h2>1. Kaj je Claude</h2>
+  <p>Claude je pomočnik z umetno inteligenco. Napišeš mu stavek, kot v sporočilu znancu, in odgovori ti. Dela ga podjetje Anthropic, uporabljaš pa ga v aplikaciji na telefonu, v brskalniku ali na računalniku.</p>
+  <div class="pair">
+    <div><h3>Pri tem ti pomaga</h3><ul><li>napiše ali popravi besedilo,</li><li>razloži zapleten dopis,</li><li>povzame dolg dokument,</li><li>pripravi načrt, seznam ali tabelo,</li><li>prevaja in te uči.</li></ul></div>
+    <div><h3>Tega ne pričakuj</h3><ul><li>da ima vedno prav,</li><li>da ve, česar mu ne poveš,</li><li>da nadomesti zdravnika, odvetnika ali davčnega svetovalca.</li></ul></div>
+  </div>
+</section>
+
+<section id="pred">
+  <h2>2. Preden začneš</h2>
+  <p>Potrebuješ samo tole:</p>
+  <ul>
+    <li><b>Telefon ali računalnik</b> z internetom.</li>
+    <li><b>E-poštni naslov.</b> Lahko se prijaviš tudi z računom Google.</li>
+    <li><b>Mobilno številko</b>, na katero dobiš šestmestno kodo. Tega koraka ni mogoče preskočiti. Stacionarna in internetna številka ne delujeta, potrjene številke pa pozneje ne moreš zamenjati.</li>
+    <li><b>Najmanj 18 let.</b> Tako določajo pogoji uporabe.</li>
+  </ul>
+  <p>Claude je v Sloveniji uradno na voljo. <b>Za začetek je dovolj brezplačni paket</b>, zato kartice ne potrebuješ.</p>
+</section>
+
+<section id="prvi">
+  <h2>3. Prvi pogovor</h2>
+  <p>Pet kratkih korakov. Odkljukaj, kar je za tabo; kljukice ostanejo shranjene v tem brskalniku.</p>
+  <ol class="steps">
+    <li><h3>Odpri Claude</h3><p>Pojdi na <a href="https://claude.ai">claude.ai</a> ali namesti aplikacijo Claude iz trgovine App Store ali Google Play. Preveri, da je izdajatelj <b>Anthropic</b>.</p></li>
+    <li><h3>Ustvari račun</h3><p>Vpiši e-pošto ali izberi Google, nato potrdi telefonsko številko s kodo iz SMS-a.</p></li>
+    <li><h3>Napiši prvo sporočilo</h3><p>Tapni polje za pisanje na dnu, prilepi tole in pošlji:</p>
+      <div class="say"><p>Živjo! Claude uporabljam prvič. Odgovarjaj mi v preprosti slovenščini. Postavi mi tri kratka vprašanja, nato predlagaj, pri čem mi lahko pomagaš.</p></div></li>
+    <li><h3>Odgovori mu</h3><p>To je pogovor, ne iskalnik. Če odgovor ni pravi, mu to povej: »krajše«, »ne razumem druge točke«, »daj mi primer«.</p></li>
+    <li><h3>Za novo temo začni nov pogovor</h3><p>Tako Claude ne meša receptov s pogodbami. Stare pogovore najdeš v stranskem meniju.</p></li>
   </ol>
-  <p style="margin-top:18px">Ostala poglavja preberi, ko jih boš potrebovala. Kaj je novega pri Claudu ta mesec, najdeš v <a href="novosti.html"><b>Novostih</b></a>, zamisli, kaj narediti, pa v <a href="ideje.html"><b>Idejah</b></a>.</p>
-</div></section>
+</section>
 
-<section class="band"><div class="wrap">
-  <h2>1. del: Aplikacija Claude</h2>
-  <p>Za vsakogar. Kocko obrni s prstom ali puščico: na vsaki stranici je nekaj drugega – kaj je, kdaj, primer in povezava.</p>
-  <div class="cubes">
-<div class="cube3"><div class="cube" data-f="0">
-  <div class="face f0"><div class="nr">1</div><h3>Projects</h3><p>Mapa za eno temo: navodila in datoteke na enem mestu, da ni treba vsakič razlagati.</p></div>
-  <div class="face f1" inert><div class="lab">Kdaj?</div><p>Temo obdeluješ dlje časa, npr. prenovo ali vinograd.</p></div>
-  <div class="face f2" inert><div class="lab">Primer</div><p>»Pomagaš mi pri prenovi stanovanja. Odgovarjaj kratko in v slovenščini.«</p></div>
-  <div class="face f3" inert><div class="lab">Projects</div><a class="go" href="projekti.html">Odpri poglavje →</a></div>
-</div><div class="cnav"><button type="button" class="prev" aria-label="Prejšnja stranica">◀</button><span class="dots" aria-live="polite">Kaj je · 1/4</span><button type="button" class="next" aria-label="Naslednja stranica">▶</button></div></div>
-<div class="cube3"><div class="cube" data-f="0">
-  <div class="face f0"><div class="nr">2</div><h3>Memory</h3><p>Claude si zapomni bistvo o tebi: ime, projekte, kakšne odgovore želiš. Ti odločaš, kaj ostane.</p></div>
-  <div class="face f1" inert><div class="lab">Kdaj?</div><p>Želiš, da Claude ve, s čim se ukvarjaš, ne da bi ponavljala.</p></div>
-  <div class="face f2" inert><div class="lab">Primer</div><p>»Zapomni si, da imam raje kratke odgovore.«</p></div>
-  <div class="face f3" inert><div class="lab">Memory</div><a class="go" href="spomin.html">Odpri poglavje →</a></div>
-</div><div class="cnav"><button type="button" class="prev" aria-label="Prejšnja stranica">◀</button><span class="dots" aria-live="polite">Kaj je · 1/4</span><button type="button" class="next" aria-label="Naslednja stranica">▶</button></div></div>
-<div class="cube3"><div class="cube" data-f="0">
-  <div class="face f0"><div class="nr">3</div><h3>Research</h3><p>Claude pregleda veliko virov na spletu in napiše poročilo z viri.</p></div>
-  <div class="face f1" inert><div class="lab">Kdaj?</div><p>Zanima te nekaj, kar se spreminja: cene, vreme, novice, predpisi.</p></div>
-  <div class="face f2" inert><div class="lab">Primer</div><p>»Kakšno vreme bo ta konec tedna? Na kratko.«</p></div>
-  <div class="face f3" inert><div class="lab">Research</div><a class="go" href="raziskava.html">Odpri poglavje →</a></div>
-</div><div class="cnav"><button type="button" class="prev" aria-label="Prejšnja stranica">◀</button><span class="dots" aria-live="polite">Kaj je · 1/4</span><button type="button" class="next" aria-label="Naslednja stranica">▶</button></div></div>
-<div class="cube3"><div class="cube" data-f="0">
-  <div class="face f0"><div class="nr">4</div><h3>Artifacts</h3><p>Prava stran, dokument ali tabela s svojo povezavo, ki ostane in jo lahko deliš.</p></div>
-  <div class="face f1" inert><div class="lab">Kdaj?</div><p>Želiš spletno stran, kalkulator ali preprosto orodje.</p></div>
-  <div class="face f2" inert><div class="lab">Primer</div><p>»Naredi mi stran z urnikom škropljenja za letošnjo sezono.«</p></div>
-  <div class="face f3" inert><div class="lab">Artifacts</div><a class="go" href="artefakti.html">Odpri poglavje →</a></div>
-</div><div class="cnav"><button type="button" class="prev" aria-label="Prejšnja stranica">◀</button><span class="dots" aria-live="polite">Kaj je · 1/4</span><button type="button" class="next" aria-label="Naslednja stranica">▶</button></div></div>
-<div class="cube3"><div class="cube" data-f="0">
-  <div class="face f0"><div class="nr">5</div><h3>Connectors</h3><p>Ključ, ki ga daš Claudu za eno aplikacijo: e-pošto, koledar, dokumente, GitHub.</p></div>
-  <div class="face f1" inert><div class="lab">Kdaj?</div><p>Želiš, da Claude poišče nekaj v tvoji e-pošti ali dokumentih.</p></div>
-  <div class="face f2" inert><div class="lab">Primer</div><p>»Poišči v e-pošti račun za elektriko iz oktobra in povej znesek.«</p></div>
-  <div class="face f3" inert><div class="lab">Connectors</div><a class="go" href="povezave.html">Odpri poglavje →</a></div>
-</div><div class="cnav"><button type="button" class="prev" aria-label="Prejšnja stranica">◀</button><span class="dots" aria-live="polite">Kaj je · 1/4</span><button type="button" class="next" aria-label="Naslednja stranica">▶</button></div></div>
-<div class="cube3"><div class="cube" data-f="0">
-  <div class="face f0"><div class="nr">6</div><h3>Skills</h3><p>Zapisan recept, kako se nekaj naredi dobro, korak za korakom.</p></div>
-  <div class="face f1" inert><div class="lab">Kdaj?</div><p>Isto opravilo delaš večkrat in želiš, da je vsakič enako.</p></div>
-  <div class="face f2" inert><div class="lab">Primer</div><p>»Iz tega, kar sva danes naredila, mi naredi skill.«</p></div>
-  <div class="face f3" inert><div class="lab">Skills</div><a class="go" href="vescine.html">Odpri poglavje →</a></div>
-</div><div class="cnav"><button type="button" class="prev" aria-label="Prejšnja stranica">◀</button><span class="dots" aria-live="polite">Kaj je · 1/4</span><button type="button" class="next" aria-label="Naslednja stranica">▶</button></div></div>
-<div class="cube3"><div class="cube" data-f="0">
-  <div class="face f0"><div class="nr">7</div><h3>Scheduled tasks</h3><p>Navodilo z uro: Claude ob določenem času sam opravi delo, tudi ko te ni.</p></div>
-  <div class="face f1" inert><div class="lab">Kdaj?</div><p>Nekaj želiš redno: vsak dan, teden ali mesec.</p></div>
-  <div class="face f2" inert><div class="lab">Primer</div><p>»Vsak ponedeljek ob 7h preveri napoved in povej, ali je teden za škropljenje.«</p></div>
-  <div class="face f3" inert><div class="lab">Scheduled tasks</div><a class="go" href="opravila.html">Odpri poglavje →</a></div>
-</div><div class="cnav"><button type="button" class="prev" aria-label="Prejšnja stranica">◀</button><span class="dots" aria-live="polite">Kaj je · 1/4</span><button type="button" class="next" aria-label="Naslednja stranica">▶</button></div></div>
+<section id="vprasanja">
+  <h2>4. Kako dobro vprašaš</h2>
+  <p>Posebnih ukazov ni. Povej, <b>kaj</b> želiš, <b>za koga</b> ali v kakšnih okoliščinah in <b>kakšen</b> naj bo odgovor.</p>
+  <div class="pair">
+    <div><h3>Premalo podatkov</h3><p>»Napiši mi pritožbo.«</p><p class="muted">Claude mora ugibati, komu, zakaj in kako ostro.</p></div>
+    <div><h3>Ravno prav</h3><p>»Napiši kratko in vljudno pritožbo trgovini. Pralni stroj je po treh tednih nehal delati. Želim zamenjavo.«</p><p class="muted">Dovolj podatkov za uporaben osnutek.</p></div>
   </div>
-</div></section>
+  <h3 style="margin-top:34px">Sestavi svoje vprašanje</h3>
+  <form id="gradnik" autocomplete="off">
+    <label>Kaj želiš?<input name="kaj" maxlength="300" placeholder="npr. Napiši rojstnodnevno voščilo"></label>
+    <label>Kaj mora Claude vedeti?<input name="ozadje" maxlength="500" placeholder="npr. za sosedo, ki rada vrtnari"></label>
+    <label>Na kaj naj pazi?<input name="pazi" maxlength="300" placeholder="npr. brez rim, največ pet vrstic"></label>
+    <label>Kakšen naj bo odgovor?<select name="oblika"><option value="">Vseeno</option><option>v nekaj kratkih stavkih</option><option>kot seznam po korakih</option><option>v tabeli</option><option>v treh različicah, da izberem</option></select></label>
+    <div class="say"><p id="sestavljeno" aria-live="polite">Izpolni prvo polje in tu se bo sestavilo vprašanje.</p></div>
+  </form>
+  <h3 style="margin-top:34px">Štirje stavki, ki skoraj vedno pomagajo</h3>
+  <div class="say"><p>Preden odgovoriš, me vprašaj, kar moraš še vedeti.</p></div>
+  <div class="say"><p>Razloži mi, kot da o tem ne vem ničesar.</p></div>
+  <div class="say"><p>Preveri svoj odgovor in povej, v kaj nisi prepričan.</p></div>
+  <div class="say"><p>Skrajšaj na polovico in ohrani samo bistvo.</p></div>
+</section>
 
-<section class="band pink"><div class="wrap">
-  <h2>2. del: Claude Code</h2>
-  <p>Ko želiš, da Claude dela s kodo in datotekami v tvojem GitHub repozitoriju.</p>
-  <div class="cubes">
-<div class="cube3"><div class="cube" data-f="0">
-  <div class="face f0"><div class="nr">8</div><h3>Claude Code</h3><p>Claude dela s kodo in datotekami v tvojem GitHub repozitoriju. CLAUDE.md, commands, subagents in skills.</p></div>
-  <div class="face f1" inert><div class="lab">Kdaj?</div><p>Želiš svoje orodje ali stran in datoteke za kopiranje.</p></div>
-  <div class="face f2" inert><div class="lab">Primer</div><p>»Preberi CLAUDE.md in mi razloži, kaj dela ta repozitorij.«</p></div>
-  <div class="face f3" inert><div class="lab">Claude Code</div><a class="go" href="koda.html">Odpri poglavje →</a></div>
-</div><div class="cnav"><button type="button" class="prev" aria-label="Prejšnja stranica">◀</button><span class="dots" aria-live="polite">Kaj je · 1/4</span><button type="button" class="next" aria-label="Naslednja stranica">▶</button></div></div>
-<div class="cube3"><div class="cube" data-f="0">
-  <div class="face f0"><div class="nr">9</div><h3>GitHub Pages</h3><p>Lekcija: tvoja prva spletna stran, kar s telefona. Ti si naročnik, Claude jo napiše.</p></div>
-  <div class="face f1" inert><div class="lab">Kdaj?</div><p>Želiš svoje preprosto orodje na spletu, npr. kalkulator za vrt.</p></div>
-  <div class="face f2" inert><div class="lab">Primer</div><p>»Naredi preprosto stran: vpišem dolžino in širino grede, pove, koliko vode potrebuje.«</p></div>
-  <div class="face f3" inert><div class="lab">GitHub Pages</div><a class="go" href="stran.html">Odpri poglavje →</a></div>
-</div><div class="cnav"><button type="button" class="prev" aria-label="Prejšnja stranica">◀</button><span class="dots" aria-live="polite">Kaj je · 1/4</span><button type="button" class="next" aria-label="Naslednja stranica">▶</button></div></div>
+<section id="primeri">
+  <h2>5. Primeri za vsak dan</h2>
+  <p>Kopiraj, dopolni pikice in pošlji. Vse to deluje v brezplačnem paketu.</p>
+  <h4>Papirji in pošta</h4>
+  <div class="say"><p>Na sliki je uradni dopis. Povej mi s preprostimi besedami, kaj hočejo, do kdaj moram odgovoriti in kaj se zgodi, če ne.</p></div>
+  <div class="say"><p>Napiši vljuden in odločen odgovor na to sporočilo. Želim doseči: …</p></div>
+  <h4>Dom in kuhinja</h4>
+  <div class="say"><p>Doma imam: … Predlagaj tri večerje za dve osebi, vsaka naj bo narejena v 30 minutah.</p></div>
+  <div class="say"><p>Primerjaj ti dve ponudbi v tabeli. Opozori me na skrite stroške in napiši vprašanja, ki jih moram postaviti mojstru.</p></div>
+  <h4>Učenje</h4>
+  <div class="say"><p>Uči me osnov angleščine za potovanje. Vsakič mi daj pet stavkov in kratek kviz. Počakaj na moj odgovor, nato me popravi.</p></div>
+  <h4>Vrt</h4>
+  <div class="say"><p>Na sliki je list moje rastline. Naštej tri najverjetnejše vzroke za madeže in povej, kako naj preverim, kateri je pravi.</p></div>
+  <h4>Potovanje</h4>
+  <div class="say"><p>Pripravi načrt za tri dni v kraju … Potujeva dva, imava avto in ne marava gneče. Na koncu dodaj seznam za pakiranje.</p></div>
+</section>
+
+<section id="varnost">
+  <h2>6. Napake in zasebnost</h2>
+  <h3 style="margin-top:20px">Claude se lahko zmoti</h3>
+  <p>Včasih zelo prepričljivo pove nekaj, kar ni res, ali navede citat, ki ne obstaja. Temu se reče halucinacija. Zato velja:</p>
+  <ul>
+    <li>Pri zdravju, denarju, pravu in škropivih odgovor vedno preveri pri strokovnjaku ali v uradnem viru.</li>
+    <li>Reci »navedi vire« in jih tudi odpri.</li>
+    <li>Imena, datume in številke preveri, preden jih pošlješ naprej.</li>
+  </ul>
+  <h3 style="margin-top:30px">Česa ne vpisuj</h3>
+  <p>Gesel, PIN-ov, številk kartic, davčne številke in osebnih podatkov drugih ljudi. Na fotografijah dopisov take podatke prej prekrij.</p>
+  <h3 style="margin-top:30px">Tri nastavitve, ki jih je dobro poznati</h3>
+  <ul>
+    <li><b>Učenje iz tvojih pogovorov.</b> V <b>Settings → Privacy</b> je stikalo <b>Help Improve our AI models</b>. Če ga izklopiš, se novi in prejšnji pogovori ne uporabljajo za prihodnje učenje modelov.</li>
+    <li><b>Pogovor brez sledi v zgodovini.</b> V brskalniku začni nov pogovor in zgoraj desno klikni duhca (<b>Incognito chat</b>). Ne shrani se v zgodovino ali spomin, Anthropic pa ga praviloma hrani 30 dni.</li>
+    <li><b>Brisanje.</b> Izbrisan pogovor takoj izgine iz zgodovine, s strežnikov pa v 30 dneh.</li>
+  </ul>
+  <p class="muted">Izjema: pogovore, ki jih označijo varnostni sistemi, lahko Anthropic hrani dlje.</p>
+</section>
+
+<section id="paketi">
+  <h2>7. Paketi in modeli</h2>
+  <p>Začni z brezplačnim. Plačljivega vzemi šele, ko te omejitve res motijo ali potrebuješ kaj, česar brezplačni nima.</p>
+  <div class="cards">
+    <div><h3>Free</h3><p class="price">0 $</p><p>Pogovor, iskanje po spletu, slike in datoteke, Memory, Artifacts, Connectors, Skills in do 5 projectov.</p></div>
+    <div><h3>Pro</h3><p class="price">20 $ na mesec ali 200 $ na leto</p><p>Več uporabe, zmogljivejši model Opus, Research, Scheduled tasks in Claude Code.</p></div>
+    <div><h3>Max</h3><p class="price">100 $ na mesec</p><p>Petkrat več uporabe kot Pro in prednost ob gneči. Za vsakodnevno zahtevno delo.</p></div>
+    <div><h3>Ultra</h3><p class="price">200 $ na mesec</p><p>Desetkrat večja tedenska omejitev kot Pro. Potrjeni računi nimajo peturne omejitve.</p></div>
   </div>
-</div></section>
+  <p class="muted">Cene so s strani claude.com/pricing, brez davka, in se lahko spremenijo. V telefonski aplikaciji je cena lahko drugačna, zato jo pred nakupom primerjaj s ceno v brskalniku.</p>
+  <h3 style="margin-top:30px">Kaj pomeni »omejitev«</h3>
+  <p>Vsak paket dovoli določeno količino uporabe v petih urah in v tednu. Dolgi pogovori in velike datoteke jo porabijo hitreje. Stanje vidiš v <b>Settings → Usage</b>.</p>
+  <h3 style="margin-top:30px">Kateri model izbrati</h3>
+  <p>Model je »motor«, ki odgovarja. Zamenjaš ga s tapom na njegovo ime v polju za pisanje. Če ne veš, pusti, kot je.</p>
+  <ul>
+    <li><b>Haiku</b> je najhitrejši, za kratka in preprosta vprašanja. Na voljo je v vseh paketih.</li>
+    <li><b>Sonnet</b> je za večino vsakdanjih opravil. Na voljo je v vseh paketih.</li>
+    <li><b>Opus</b> je za zahtevnejše delo. Na voljo je v plačljivih paketih.</li>
+    <li><b>Fable</b> je za najzahtevnejše naloge. V paketih Max in Ultra je vključen do polovice tedenske omejitve, v Pro se plača posebej.</li>
+  </ul>
+</section>
 
-<section class="band"><div class="wrap">
-  <div class="warn"><div class="x">!</div><div>
-    <h3>Pred uporabo preberi</h3>
-    <p style="margin-top:8px">Claude se včasih zmoti. Pri pomembnih stvareh preveri, kar ti pove. Imena funkcij (Skills, Memory …) so namenoma v angleščini, ker jih tako najdeš tudi v aplikaciji.</p>
-  </div></div>
-</div></section>
+<div class="part">
+  <h2>Ko osvojiš osnove</h2>
+  <p>Tega ne beri po vrsti. Odpri, kar potrebuješ. Imena funkcij so v angleščini, ker jih tako najdeš v aplikaciji.</p>
+</div>
 
-<footer class="band"><div class="wrap">
-  <div class="pn"><span></span><a href="projekti.html">Začni: Projects →</a></div>
-  <p style="margin-top:18px">Vse datoteke so v repozitoriju <a href="https://github.com/bostjankos36-ai/claude-za-telebane">github.com/bostjankos36-ai/claude-za-telebane</a>. Po vzoru vodnika <a href="https://github.com/shanraisshan/claude-code-best-practice">shanraisshan/claude-code-best-practice</a>.</p>
-  <p>Podrobnosti se lahko spreminjajo. Najnovejša navodila so na <a href="https://support.claude.com">support.claude.com</a>.</p>
-</div></footer>
+<section id="funkcije" aria-label="Funkcije" style="padding-top:12px">
+
+<details id="datoteke"><summary><h3>Slike, datoteke in glas</h3><span>Pokaži ali povej, namesto da tipkaš. <span class="plan">Vsi paketi</span></span></summary><div class="body">
+  <p><b>Slika ali datoteka:</b> tapni <b>+</b> ob polju za pisanje in izberi <b>Camera</b>, <b>Photos</b> ali <b>Files</b>. Claude bere fotografije, PDF, Word, Excel in druge datoteke, do 20 na pogovor.</p>
+  <p><b>Datoteka nazaj:</b> prosi ga za Word, Excel, PowerPoint ali PDF in jo prenesi iz pogovora.</p>
+  <p><b>Glas:</b> na telefonu tapni znak zvočnega valovanja ob mikrofonu in govori. Slovenščina je podprta, a še v preizkusni različici (beta). Jezik nastaviš v <b>Settings → Voice and dictation → Language</b>.</p>
+  <div class="say"><p>Iz teh fotografij računov naredi Excelovo tabelo: datum, trgovina, znesek. Na koncu dodaj seštevek.</p></div>
+</div></details>
+
+<details id="projekti"><summary><h3>Projects</h3><span>Mapa za eno temo. <span class="plan">Vsi paketi, Free do 5</span></span></summary><div class="body">
+  <p>V project daš navodila in datoteke, ki veljajo za vse pogovore v njem. Primerno za prenovo, vinograd, društvo ali učenje.</p>
+  <h4>Kako začneš</h4>
+  <ol><li>V stranskem meniju odpri <b>Projects</b> in izberi <b>New Project</b>.</li><li>Dodaj datoteke in kratka navodila (<b>Set project instructions</b>).</li><li>Pogovore o tej temi začenjaj v projectu.</li></ol>
+  <div class="say"><p>Pomagaš mi pri prenovi stanovanja. Odgovarjaj kratko in v slovenščini. Pri vsaki ponudbi preveri, ali cena vključuje DDV in odvoz.</p></div>
+  <p><b>Pazi:</b> Claude ne vidi imena in opisa projecta, zato bistvo napiši v navodila. Anthropic v paketih Pro, Max in Ultra postopno uvaja novo različico, zato je lahko pri tebi videti drugače.</p>
+</div></details>
+
+<details id="spomin"><summary><h3>Memory</h3><span>Claude si zapomni, kar je pomembno. <span class="plan">Vsi paketi</span></span></summary><div class="body">
+  <p>Memory je privzeto vklopljen. Claude si med pogovori zapiše na primer, s čim se ukvarjaš in kakšne odgovore želiš.</p>
+  <h4>Kaj lahko narediš</h4>
+  <ul><li>V pogovoru povej »zapomni si« ali »pozabi«.</li><li>Zapiske pregledaš, popraviš ali izbrišeš v <b>Settings → Your Claude</b>, pri starejšem videzu v <b>Settings → Memory</b>.</li><li>Za en sam pogovor ga izklopiš pred prvim sporočilom: <b>+ → Memory</b>.</li></ul>
+  <div class="say"><p>Zapomni si, da želim kratke odgovore v slovenščini in brez tujk.</p></div>
+  <div class="say"><p>Kaj si si zapomnil o meni?</p></div>
+</div></details>
+
+<details id="raziskava"><summary><h3>Splet in Research</h3><span>Sveži podatki z viri. <span class="plan">Splet: vsi paketi. Research: plačljivi</span></span></summary><div class="body">
+  <p><b>Iskanje po spletu</b> je za eno vprašanje: cena, urnik, novica. Claude v novejšem videzu sam presodi, kdaj ga potrebuje. Pri starejšem ga vklopiš s <b>+ → Web search</b>.</p>
+  <p><b>Research</b> je za večjo temo. Claude opravi več iskanj zapored in sestavi poročilo. Vklopiš ga s <b>+ → Research</b>; na telefonu ga morda najdeš pod <b>More</b>. Omejitev porabi hitreje kot navaden pogovor.</p>
+  <div class="say"><p>Poišči uradne podatke o subvencijah za zamenjavo oken v Sloveniji. Navedi vire, datum objave in rok za prijavo.</p></div>
+  <p><b>Pazi:</b> odpri vsaj en vir in preveri, ali tam res piše, kar trdi Claude.</p>
+</div></details>
+
+<details id="artefakti"><summary><h3>Artifacts</h3><span>Stran, tabela ali orodje, ki ostane. <span class="plan">Vsi paketi</span></span></summary><div class="body">
+  <p>Namesto dolgega odgovora dobiš izdelek: kalkulator, dokument, predstavitev, tabelo ali majhno spletno stran. Na začetku ga vidiš samo ti.</p>
+  <div class="say"><p>Naredi preprost kalkulator: vpišem dolžino, širino in višino sobe, pove mi, koliko litrov barve potrebujem za dva nanosa. Uporabljam ga na telefonu.</p></div>
+  <h4>Deljenje</h4>
+  <ul><li>Odpri artifact v brskalniku ali namizni aplikaciji in izberi <b>Share</b>. <b>V aplikaciji na telefonu deljenja ne moreš spreminjati.</b></li><li>Nekateri artifacti, narejeni v pogovoru, imajo namesto tega gumb <b>Publish</b>.</li><li>V paketu Free s povezavo deliš dokumente, predstavitve in tabele, račun pa mora biti star vsaj 30 dni.</li></ul>
+  <p><b>Pazi:</b> kdor ima povezavo, izdelek vidi. Pred deljenjem odstrani osebne podatke.</p>
+</div></details>
+
+<details id="povezave"><summary><h3>Connectors</h3><span>Claude vidi tvojo e-pošto, koledar ali dokumente. <span class="plan">Vsi paketi</span></span></summary><div class="body">
+  <p>Connector je ključ do ene aplikacije, na primer Gmaila, Google Drivea, Google Koledarja ali Outlooka. Ti ga daš in ga lahko kadarkoli vzameš nazaj.</p>
+  <h4>Kako začneš</h4>
+  <ol><li>V stranskem meniju odpri <b>Plugins</b> (prej <b>Customize</b>) in poišči aplikacijo. Najlaže gre v brskalniku.</li><li>Izberi <b>Connect</b> in se prijavi.</li><li>V pogovoru ga vklopiš s <b>+ → Connectors</b>.</li></ol>
+  <div class="say"><p>Kaj imam ta teden v koledarju? Napiši kratek seznam in označi, kje se termini prekrivajo.</p></div>
+  <div class="say"><p>Poišči v e-pošti zadnji račun za elektriko in povej znesek ter rok plačila. Ničesar ne pošiljaj in ne briši.</p></div>
+  <p><b>Pazi:</b> poveži samo, kar potrebuješ. Odstraniš ga z gumbom <b>Disconnect</b>.</p>
+</div></details>
+
+<details id="vescine"><summary><h3>Skills</h3><span>Zapisan recept za opravilo, ki se ponavlja. <span class="plan">Vsi paketi</span></span></summary><div class="body">
+  <p>Skill je datoteka z navodili, ki jo Claude prebere, ko jo potrebuje. Za Word, Excel, PowerPoint in PDF so že vgrajeni in delujejo sami.</p>
+  <p>Svojega potrebuješ šele, ko isto stvar razlagaš že tretjič. Skille urejaš v stranskem meniju pod <b>Plugins</b>. V nastavitvah mora biti vklopljeno izvajanje kode in ustvarjanje datotek (<b>Settings → Capabilities</b>).</p>
+  <div class="say"><p>Pomagaj mi napisati skill za mesečno poročilo društva. Najprej me vprašaj, kako poročilo delam zdaj, nato pripravi datoteko SKILL.md in povej, kako jo dodam.</p></div>
+  <p><b>Pazi:</b> dodajaj samo skille, ki jim zaupaš.</p>
+</div></details>
+
+<details id="opravila"><summary><h3>Scheduled tasks</h3><span>Claude dela ob določeni uri, tudi ko te ni. <span class="plan">Plačljivi paketi</span></span></summary><div class="body">
+  <p>V pogovoru napiši, kaj naj naredi in kako pogosto. Claude predlaga urnik, ti ga potrdiš s <b>Schedule</b>. Opravilo teče v oblaku, zato sta telefon in računalnik lahko ugasnjena.</p>
+  <div class="say"><p>Vsak ponedeljek ob 7.00 preveri vremensko napoved za moj kraj (…) in v treh stavkih povej, kateri dnevi so primerni za delo na vrtu.</p></div>
+  <p>Vsa opravila vidiš, ustaviš ali izbrišeš na strani <b>Scheduled</b>.</p>
+  <p><b>Pazi:</b> navodilo naj bo popolno, ker te Claude takrat morda ne more vprašati. Opravila, ki jih ne potrebuješ več, ustavi.</p>
+</div></details>
+</section>
+
+<div class="part">
+  <h2>Za pogumne</h2>
+  <p>Tu Claude dela z datotekami in naredi pravo spletno stran. Potrebuješ plačljiv paket in brezplačen račun na GitHubu.</p>
+</div>
+
+<section style="padding-top:12px" aria-label="Za pogumne">
+<details id="stran"><summary><h3>Tvoja prva spletna stran s telefona</h3><span>Ti si naročnik, Claude jo napiše, GitHub jo objavi. <span class="plan">Pro ali več</span></span></summary><div class="body">
+  <p>Preprosta spletna stran je lahko ena sama datoteka, <code>index.html</code>. Shraniš jo v mapo na GitHubu, ki se ji reče repozitorij.</p>
+  <ol class="steps">
+    <li><h3>Naredi repozitorij</h3><p>Na <a href="https://github.com">github.com</a> ustvari nov repozitorij, npr. <code>moj-kalkulator</code>. Izberi <b>Public</b>, ker brezplačni račun sicer ne objavi strani. Dodaj tudi README, da ne bo prazen.</p></li>
+    <li><h3>Odpri Code v aplikaciji Claude</h3><p>Tapni <b>Code</b>, poveži GitHub in izberi repozitorij.</p></li>
+    <li><h3>Opiši stran</h3><p>Povej, kaj vpišeš, kaj dobiš in na kateri napravi se bo uporabljala.</p>
+      <div class="say"><p>Naredi preprosto stran v slovenščini: vpišem dolžino in širino grede, pove mi, koliko litrov vode potrebuje. Veliki gumbi, deluje na telefonu, vse v eni datoteki index.html. Na koncu preizkusi, ali računa prav.</p></div></li>
+    <li><h3>Potrdi spremembo</h3><p>Claude dela na ločeni kopiji (veji). Izberi <b>Create PR</b>, nato na GitHubu <b>Merge pull request</b>. Šele zdaj je stran v glavni veji <code>main</code>.</p></li>
+    <li><h3>Vklopi objavo</h3><p>V repozitoriju odpri <b>Settings → Pages</b>. Izberi <b>Deploy from a branch</b>, vejo <b>main</b>, mapo <b>/(root)</b> in <b>Save</b>.</p></li>
+    <li><h3>Odpri svojo stran</h3><p>Naslov je <code>tvoje-ime.github.io/moj-kalkulator</code>. Objava lahko traja do 10 minut. Kar ti ni všeč, povej Claudu z navadnim stavkom.</p></li>
+  </ol>
+  <p><b>Pazi:</b> stran in repozitorij vidi ves svet. Vanju ne sodijo gesla, telefonske številke ali naslovi. Pri napaki 404 preveri, ali se datoteka imenuje točno <code>index.html</code> in ali je sprememba združena v <code>main</code>.</p>
+</div></details>
+
+<details id="koda"><summary><h3>Claude Code</h3><span>Ko želiš, da se Claude v projektu drži tvojih pravil. <span class="plan">Pro ali več</span></span></summary><div class="body">
+  <p>Claude Code dela neposredno z datotekami. Da mu ni treba vsega razlagati znova, v projekt dodaš besedilne datoteke z navodili. Za začetek zadošča prva.</p>
+  <ul>
+    <li><b>CLAUDE.md</b> so hišna pravila, ki jih prebere na začetku vsakega pogovora. Naj bodo kratka, pod 200 vrstic.</li>
+    <li><b>Skills</b> so recepti za posamezna opravila. Pokličeš jih z imenom, npr. <code>/razlozi</code>.</li>
+    <li><b>Subagents</b> so pomočniki z eno nalogo, npr. samo pregled napak.</li>
+  </ul>
+  <p class="muted">Starejše datoteke v mapi <code>.claude/commands/</code> še delujejo, za nove Anthropic priporoča skills.</p>
+  <h4>Datoteke za kopiranje</h4>
+  <details><summary><b>CLAUDE.md</b></summary><div class="body"><pre># Pravila za Clauda
+
+## O projektu
+Kratek opis: kaj projekt dela in za koga.
+
+## Kako govoriš z mano
+- Odgovarjaj kratko in v preprosti slovenščini.
+
+## Kako delaš
+- Pred večjo spremembo pokaži načrt.
+- Izberi najpreprostejšo rešitev, ki deluje.
+- Po spremembi preizkusi, ali stvar dela.
+
+## Česa ne smeš
+- Ne briši datotek brez vprašanja.
+- V datoteke ne zapisuj gesel in osebnih podatkov.</pre></div></details>
+  <details><summary><b>.claude/skills/razlozi/SKILL.md</b></summary><div class="body"><pre>---
+name: razlozi
+description: Preprosto razloži datoteko ali kodo. Uporabi, ko uporabnik želi razlago.
+---
+
+Razloži $ARGUMENTS nekomu, ki ne programira.
+
+1. V enem stavku povej, kaj to dela.
+2. Opiši glavne dele, največ pet točk.
+3. Predlagaj eno izboljšavo.</pre></div></details>
+  <details><summary><b>.claude/agents/pregledovalec.md</b></summary><div class="body"><pre>---
+name: pregledovalec
+description: Pregleda spremembe in poišče napake. Ničesar ne spreminja.
+tools: Read, Grep, Glob
+---
+
+Preveri:
+1. Ali kaj očitno ne bo delovalo?
+2. Ali je kaj po nepotrebnem zapleteno?
+3. Ali deluje tudi na telefonu?</pre></div></details>
+  <h4>Pet navad, ki prihranijo največ živcev</h4>
+  <ol><li>Najprej načrt: »Napiši načrt, ničesar še ne spreminjaj.«</li><li>Ena naloga naenkrat.</li><li>Opiši napako: »Gumb Shrani na telefonu ne dela«, ne »popravi stran«.</li><li>Prosi za dokaz: »Preizkusi in pokaži, da dela.«</li><li>Ko se pogovor zaplete, začni novega.</li></ol>
+</div></details>
+</section>
+
+<section id="tezave">
+  <h2>Ko se zatakne</h2>
+  <details><summary><h3>Claude pravi, da je omejitev dosežena</h3></summary><div class="body"><p>Počakaj. Peturna omejitev se sprosti pet ur po prvem sporočilu, čas za tedensko pa piše v <b>Settings → Usage</b>. Pomagajo krajši pogovori, manj datotek in nov pogovor za vsako temo.</p></div></details>
+  <details><summary><h3>Odgovor je napačen ali preveč splošen</h3></summary><div class="body"><p>Povej, kaj je narobe, in dodaj podatek, ki manjka. Če se vrtita v krogu, začni nov pogovor in vanj napiši samo bistvo.</p></div></details>
+  <details><summary><h3>Odgovarja v angleščini</h3></summary><div class="body"><p>Napiši »odgovarjaj v slovenščini«. Da bo veljalo vedno, dodaj »zapomni si to«. Gumbi v aplikaciji ostanejo v tujem jeziku, ker slovenščine med jeziki menijev še ni.</p></div></details>
+  <details><summary><h3>Gumba iz vodnika ni</h3></summary><div class="body"><p>Posodobi aplikacijo. Anthropic novosti uvaja postopno, zato vsi ne vidijo istega. Preveri tudi, ali je funkcija v tvojem paketu, ali poskusi v brskalniku na claude.ai.</p></div></details>
+  <details><summary><h3>SMS s kodo ne pride</h3></summary><div class="body"><p>Počakaj pet minut in izberi <b>Try again</b>. Številka mora biti prava mobilna številka, z eno pa lahko potrdiš največ tri račune.</p></div></details>
+</section>
+
+<section id="novosti">
+  <h2>Novosti</h2>
+  <p>Samo tisto, kar koristi navadnim uporabnikom. Zadnji pregled: 22. 12. 2026.</p>
+  <!-- NOV MESEC SEM: nov mesec dodaj tukaj, nad prejšnjim, v enaki obliki (največ 6 novosti) -->
+  <h3 style="margin-top:28px">December 2026</h3>
+  <div class="cards">
+    <div><p class="date">21. 12. · Sonnet: vsi paketi, Opus: plačljivi</p><h3>Sonnet 5.6 in Opus 5.6</h3><p>Novi različici modelov za vsakdanje in zahtevnejše delo.</p></div>
+    <div><p class="date">17. 12. · vsi paketi</p><h3>Sheets in Whiteboards</h3><p>Tabele s formulami in tabla za zamisli niso več v preizkusu. V paketu Free table ne moreš deliti.</p></div>
+    <div><p class="date">17. 12. · beta · Pro, Max, Ultra</p><h3>Prevajanje v živo</h3><p>Dva človeka ob enem telefonu govorita vsak svoj jezik, Claude prevaja na glas. Podpira tudi slovenščino. Za iPhone in Android.</p></div>
+    <div><p class="date">16. 12. · beta · Free, Pro, Max</p><h3>Več Googlovih računov</h3><p>Hkrati lahko povežeš več računov Gmail, Koledar ali Drive.</p></div>
+    <div><p class="date">14. 12. · beta · Pro, Max, Ultra</p><h3>Pripomoček na zaslonu telefona</h3><p>Prosi Claude za widget, npr. števec dni ali seznam. Potrebuješ iOS 26.4 ali Android 12 oziroma novejši.</p></div>
+    <div><p class="date">14. 12. · Free, Pro, Max, Ultra</p><h3>Knjižnica</h3><p>V brskalniku in na računalniku so pogovori in artifacti zbrani na enem mestu.</p></div>
+  </div>
+  <h3 style="margin-top:34px">November 2026</h3>
+  <div class="cards">
+    <div><p class="date">24. 11. · beta · vsi paketi</p><h3>Artifact kot aplikacija</h3><p>Na Macu ali Windows v meniju artifacta izberi <b>Install as app</b>.</p></div>
+    <div><p class="date">20. 11. · Free, Pro, Max, Ultra</p><h3>Ena stran Plugins</h3><p>Skills in Connectors sta zdaj skupaj na strani Plugins, prej Customize.</p></div>
+    <div><p class="date">20. 11.</p><h3>Nov videz na iPhonu</h3><p>Uvaja se postopno, potreben je iOS 26 ali novejši.</p></div>
+    <div><p class="date">2. 11. · Free, Pro, Max, Ultra</p><h3>Osebni Outlook in OneDrive</h3><p>Povežeš lahko tudi zasebni račun Outlook.com, Hotmail ali Live.</p></div>
+  </div>
+</section>
+
+<section id="ideje">
+  <h2>Ideje meseca</h2>
+  <!-- V TRENDU SEM: vsak mesec zamenjaj te ideje in datum (največ 4) -->
+  <p>Štiri zamisli za december 2026. Vsaka se začne z enim sporočilom.</p>
+  <div class="say"><p>Naredi pregled mojega leta 2026 kot barvne kartice. Najprej me vprašaj pet stvari o tem, kaj se mi je letos zgodilo.</p></div>
+  <div class="say"><p>Naredi tabelo za gospodinjski proračun za leto 2027 s seštevki po mesecih in kategorijah.</p></div>
+  <div class="say"><p>Iz tega dokumenta naredi kviz z desetimi vprašanji in točkami na koncu.</p></div>
+  <div class="say"><p>Naredi sledilnik za tri dnevne navade, ki jih želim začeti januarja. Najprej me vprašaj, katere so.</p></div>
+</section>
+
+<section id="slovarcek">
+  <h2>Slovarček</h2>
+  <dl class="words">
+    <div><dt>Beta</dt><dd>Preizkusna različica. Deluje, a se še spreminja.</dd></div>
+    <div><dt>Prompt</dt><dd>Sporočilo ali naročilo, ki ga napišeš Claudu.</dd></div>
+    <div><dt>Chat</dt><dd>En pogovor. Za novo temo odpri novega.</dd></div>
+    <div><dt>Model</dt><dd>»Motor«, ki odgovarja: Haiku, Sonnet, Opus ali Fable.</dd></div>
+    <div><dt>Halucinacija</dt><dd>Izmišljen odgovor, ki zveni prepričljivo.</dd></div>
+    <div><dt>Repozitorij</dt><dd>Mapa projekta na GitHubu, ki hrani tudi vse prejšnje različice.</dd></div>
+    <div><dt>Pull request (PR)</dt><dd>Predlog spremembe, ki ga potrdiš, preden velja.</dd></div>
+  </dl>
+</section>
+
+<section id="viri">
+  <h2>Viri</h2>
+  <p>Vse trditve o Claudu so preverjene 22. 12. 2026 v uradnih virih. Aplikacija se hitro spreminja; če se kaj ne ujema, velja uradna stran.</p>
+  <ul>
+    <li><a href="https://claude.com/pricing">Paketi in cene</a></li>
+    <li><a href="https://claude.com/changelog">Seznam sprememb</a></li>
+    <li><a href="https://support.claude.com">Center za pomoč</a>: <a href="https://support.claude.com/en/articles/8287232-verify-your-phone-number">telefonska številka</a>, <a href="https://support.claude.com/en/articles/11647753">omejitve</a>, <a href="https://support.claude.com/en/articles/8664678">modeli</a>, <a href="https://support.claude.com/en/articles/11101966-use-voice-mode">glas</a>, <a href="https://support.claude.com/en/articles/9517075-what-are-projects">Projects</a>, <a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context">Memory</a>, <a href="https://support.claude.com/en/articles/11088861-use-research-on-claude">Research</a>, <a href="https://support.claude.com/en/articles/9547008-share-artifacts">deljenje artifactov</a>, <a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities">Connectors</a>, <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Skills</a>, <a href="https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork">Scheduled tasks</a></li>
+    <li><a href="https://privacy.claude.com">Center za zasebnost</a> in <a href="https://www.anthropic.com/legal/consumer-terms">pogoji uporabe</a></li>
+    <li><a href="https://code.claude.com/docs/en/web-quickstart">Claude Code v oblaku</a> in <a href="https://docs.github.com/en/pages">GitHub Pages</a></li>
+  </ul>
+</section>
+
+<footer>
+  <p>To je neuraden vodnik in ni povezan s podjetjem Anthropic. Datoteke so na <a href="https://github.com/bostjankos36-ai/claude-za-telebane">GitHubu</a>. Poglavje o Claude Code je nastalo po vzoru vodnika <a href="https://github.com/shanraisshan/claude-code-best-practice">claude-code-best-practice</a>.</p>
+</footer>
+</main>
+</div>
+
 <script>
-{const L=['Kaj je','Kdaj','Primer','Odpri'];
-const turn=(c,d)=>{c.dataset.t=(+c.dataset.t||0)+d;const f=((+c.dataset.f+d)%4+4)%4;c.dataset.f=f;
- c.style.setProperty('--r',(-90*c.dataset.t)+'deg');c.querySelectorAll('.face').forEach((x,i)=>x.inert=i!==f);
- c.parentNode.querySelector('.dots').textContent=L[f]+' · '+(f+1)+'/4'};
-document.querySelectorAll('.cube3').forEach(w=>{const c=w.querySelector('.cube');let x0=null;
- w.querySelector('.prev').onclick=()=>turn(c,-1);w.querySelector('.next').onclick=()=>turn(c,1);
- c.addEventListener('pointerdown',e=>x0=e.clientX);
- c.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;
-  if(Math.abs(dx)>30)turn(c,dx<0?1:-1);else if(!e.target.closest('a'))turn(c,1)});});}
+{
+const $=(s,r=document)=>r.querySelectorAll(s);
+
+// Gumbi »Kopiraj« ob vseh primerih in datotekah
+const addCopy=(text,after)=>{
+  const b=document.createElement('button');
+  b.type='button';b.className='copy';b.textContent='Kopiraj';
+  b.onclick=async()=>{
+    try{await navigator.clipboard.writeText(text.textContent);b.textContent='Kopirano'}
+    catch{getSelection().selectAllChildren(text);b.textContent='Označeno, kopiraj ročno'}
+    setTimeout(()=>b.textContent='Kopiraj',2000);
+  };
+  after.after(b);return b;
+};
+$('.say>p').forEach(p=>addCopy(p,p));
+$('pre').forEach(p=>addCopy(p,p));
+
+// Kljukice pri prvem pogovoru
+const KEY='telebani-koraki';let done=[];
+try{const v=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(v))done=v}catch{}
+$('#prvi .steps>li').forEach((li,i)=>{
+  const l=document.createElement('label'),c=document.createElement('input');
+  l.className='done';c.type='checkbox';c.checked=!!done[i];
+  c.setAttribute('aria-label','Opravljeno: '+li.querySelector('h3').textContent);
+  c.onchange=()=>{done[i]=c.checked;try{localStorage.setItem(KEY,JSON.stringify(done))}catch{}};
+  l.append(c,'Opravljeno');li.append(l);
+});
+
+// Sestavljalnik vprašanja
+const f=document.getElementById('gradnik'),out=document.getElementById('sestavljeno'),empty=out.textContent,copy=out.nextElementSibling;
+const dot=s=>/[.!?…]$/.test(s)?s:s+'.';
+const build=()=>{
+  const v=n=>f.elements[n].value.trim(),kaj=v('kaj');
+  copy.disabled=!kaj;
+  out.textContent=kaj?[dot(kaj),v('ozadje')&&'Okoliščine: '+dot(v('ozadje')),v('pazi')&&'Pazi na to: '+dot(v('pazi')),v('oblika')&&'Odgovori '+v('oblika')+'.','Če ti manjka kakšen podatek, me najprej vprašaj.'].filter(Boolean).join('\n'):empty;
+};
+f.oninput=build;f.onsubmit=e=>e.preventDefault();build();
+
+// Povezava na zaprto poglavje ga odpre; kazalo se po izbiri zapre
+const open=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}};
+addEventListener('hashchange',open);open();
+const nav=document.getElementById('kazalo');
+nav.onclick=e=>{const a=e.target.closest('a');if(!a)return;if(nav.matches(':popover-open'))nav.hidePopover();if(a.hash===location.hash)open()};
+}
 </script>
 </body>
 </html>
