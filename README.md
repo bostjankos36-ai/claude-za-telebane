@@ -20,6 +20,6 @@ Vodnik za **Claude** v preprosti slovenščini: od prvega pogovora do prve splet
 | `CLAUDE.md` | Pravila za Clauda pri delu s tem repozitorijem |
 | `.claude/` | Primeri: ukaza `/razlozi` in `/shrani`, pregledovalec, skill za preverjanje |
 
-Podatki o Claudu so bili nazadnje preverjeni 22. 12. 2026 v uradnih virih, ki so navedeni na koncu vodnika.
+Podatki o Claudu so bili preverjeni 22. 12. 2026 (paketi, modeli in novosti znova 25. 12. 2026) v uradnih virih, ki so navedeni na koncu vodnika.
 
 Vodnik je neuraden in ni povezan s podjetjem Anthropic. Poglavje o Claude Code je nastalo po vzoru [claude-code-best-practice](https://github.com/shanraisshan/claude-code-best-practice).
